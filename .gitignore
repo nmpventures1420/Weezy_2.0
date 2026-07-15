@@ -1,1 +1,20 @@
-# Dependencies\nnode_modules/\n/.pnp\n.pnp.js\n\n# Environment\n.env\n.env.local\n.env.*.local\n.env.production.local\n\n# Credentials\nconfig/google-credentials.json\nconfig/microsoft-credentials.json\nconfig/stripe-key.json\n\n# IDE\n.vscode/\n.idea/\n*.swp\n*.swo\n*~\n.DS_Store\n*.sublime-project\n*.sublime-workspace\n\n# Logs\nlogs/\n*.log\nnpm-debug.log*\nyarn-debug.log*\nyarn-error.log*\nlerna-debug.log*\n\n# Build\n/dist\n/build\n.next/\nout/\n\n# Testing\n.coverage\n.nyc_output/\ncoverage/\n.jest-cache/\n\n# Database\ndata/\n*.db\n*.sqlite\n*.sqlite3\n\n# OS\n.DS_Store\nThumbs.db\n\n# Docker\n.dockerignore\n\n# Temp\n*.tmp\n.cache/
+# Dependencies
+node_modules/
+__pycache__/
+*.pyc
+.env
+.env.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
