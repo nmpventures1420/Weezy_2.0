@@ -1,129 +1,205 @@
-# Weezy 2.0 - Quick Start Guide
+# 🚀 WEEZY 2.0 - THE COMPLETE GUIDE
 
-## Step 1: Download This Project
+## YOUR COMPLETE SETUP (FOLLOW THIS EXACTLY)
+
+### STEP 1: DOWNLOAD & OPEN FOLDER
 
 1. Go to: https://github.com/nmpventures1420/Weezy_2.0
-2. Click **Code** (green button)
-3. Click **Download ZIP**
-4. Extract the ZIP file to your computer
+2. Click **Code** (green button) → **Download ZIP**
+3. Extract to Desktop
+4. Open the **Weezy_2.0** folder
 
 ---
 
-## Step 2: Get Your OpenAI API Key (REQUIRED)
+### STEP 2: CREATE .env FILE
 
-1. Go to: https://platform.openai.com/account/api-keys
-2. Sign up or log in (free)
-3. Click **"Create new secret key"**
-4. **Copy the key** (save it somewhere safe!)
+1. Find `.env.example` in the folder
+2. **Duplicate it** (right-click → Duplicate)
+3. **Rename from `.env.example copy` to `.env`**
+4. Open `.env` with any text editor
+5. Find: `OPENAI_API_KEY=sk-proj-YOUR_KEY_HERE`
+6. **Replace with your actual OpenAI key**
+7. Save the file
 
----
-
-## Step 3: Create .env File
-
-1. In the extracted folder, find the file called `.env.example`
-2. Make a copy of it and rename to `.env`
-3. Open `.env` in a text editor
-4. Find this line:
-   ```
-   OPENAI_API_KEY=sk-proj-YOUR_KEY_HERE
-   ```
-5. Replace `sk-proj-YOUR_KEY_HERE` with your actual key from Step 2
-6. **Save the file**
-
----
-
-## Step 4: Install Node.js (if you don't have it)
-
-1. Go to: https://nodejs.org/
-2. Download the **LTS version** (Long Term Support)
-3. Run the installer and follow the steps
-4. Restart your computer
-
----
-
-## Step 5: Install Dependencies
-
-1. Open Terminal (Mac/Linux) or PowerShell (Windows)
-2. Navigate to your Weezy folder:
-   ```bash
-   cd path/to/Weezy_2.0
-   ```
-3. Run:
-   ```bash
-   npm install
-   ```
-4. **Wait for it to finish** (2-5 minutes)
-
----
-
-## Step 6: Start Weezy
-
-```bash
-npm start
+**Example:**
+```
+OPENAI_API_KEY=sk-proj-abc123def456
 ```
 
-You should see:
+---
+
+### STEP 3: INSTALL & RUN
+
+1. Open Terminal (Mac) or PowerShell (Windows)
+2. Type: `cd Desktop/Weezy_2.0`
+3. Type: `npm install` (wait 2-5 minutes)
+4. Type: `npm start`
+
+**You should see:**
 ```
 ✅ Weezy 2.0 Server running on port 3000
 🔗 Local: http://localhost:3000
 ```
 
-✅ **Weezy is now LIVE on your computer!**
+✅ **WEEZY IS NOW RUNNING LOCALLY**
 
 ---
 
-## Step 7: Test Weezy
+## WHAT YOU CAN DO RIGHT NOW
 
-Open a new Terminal/PowerShell and run:
-
+### Test in Terminal:
 ```bash
-curl -X POST http://localhost:3000/api/chat -H "Content-Type: application/json" -d '{"message":"Hello Weezy, what can you do?"}'
+curl -X POST http://localhost:3000/api/chat \
+  -H "Content-Type: application/json" \
+  -d '{"message":"Hello Weezy", "userId":"user1"}'
 ```
 
-You should get a response from Weezy!
+### Log Work Hours:
+```bash
+curl -X POST http://localhost:3000/api/work/log \
+  -H "Content-Type: application/json" \
+  -d '{"userId":"user1", "hours":8, "task":"Building Weezy"}'
+```
+
+### Create Task:
+```bash
+curl -X POST http://localhost:3000/api/tasks \
+  -H "Content-Type: application/json" \
+  -d '{"userId":"user1", "title":"Review code", "priority":"high"}'
+```
+
+### Get Your Productivity Stats:
+```bash
+curl http://localhost:3000/api/insights/user1
+```
 
 ---
 
-## Step 8: Deploy to Internet (Optional)
+## NEXT: BUILD THE UI (Most Important)
 
-To make Weezy accessible from anywhere:
+You need a nice interface. This is what people will see.
+
+### Option A: QUICK (Use My Template) - 30 minutes
+1. I'll create a beautiful React dashboard
+2. Shows all tasks, work hours, productivity stats
+3. Chat interface built in
+4. One-click deployment
+
+### Option B: BUILD YOUR OWN
+- Use React, Vue, or any frontend framework
+- I can provide templates/code
+
+**Which do you prefer?** (Say "A" or "B")
+
+---
+
+## AFTER UI: CONNECT WHATSAPP
+
+### Setup Twilio WhatsApp (15 minutes):
+
+1. Go to: https://www.twilio.com/console
+2. Sign up (free trial: $15)
+3. Go to "Messaging" → "Try it out" → "WhatsApp"
+4. You get a WhatsApp number + credentials
+5. Copy to your `.env`:
+   ```
+   TWILIO_ACCOUNT_SID=AC...
+   TWILIO_AUTH_TOKEN=...
+   TWILIO_WHATSAPP_NUMBER=whatsapp:+1234567890
+   ```
+6. Restart: `npm start`
+
+**Then text your WhatsApp number to chat with Weezy!**
+
+---
+
+## THEN: CONNECT GOOGLE CALENDAR
+
+### Setup Google Calendar (20 minutes):
+
+1. Go to: https://console.cloud.google.com/
+2. Create new project: "Weezy"
+3. Search: "Google Calendar API" → Enable
+4. "Credentials" → "Create Credential" → "OAuth 2.0 Desktop"
+5. Download JSON file
+6. Add to `.env`:
+   ```
+   GOOGLE_CLIENT_ID=...
+   GOOGLE_CLIENT_SECRET=...
+   ```
+7. Restart: `npm start`
+
+**Now Weezy can see your calendar and remind you of meetings!**
+
+---
+
+## THEN: DEPLOY TO INTERNET (MAKE IT LIVE)
+
+### Deploy to Render (5 minutes):
 
 1. Go to: https://render.com
 2. Sign up with GitHub
 3. Click **New** → **Web Service**
-4. Connect your GitHub repo
-5. Set:
-   - **Build Command:** `npm install`
-   - **Start Command:** `npm start`
+4. Connect your GitHub repo: `nmpventures1420/Weezy_2.0`
+5. Fill in:
+   - **Name:** Weezy
+   - **Build:** `npm install`
+   - **Start:** `npm start`
 6. Add your `.env` variables
-7. Click **Create**
+7. Click **Deploy**
 
-**You'll get a public URL in ~5 minutes!**
-
----
-
-## Troubleshooting
-
-### "npm: command not found"
-- Node.js is not installed. Download from https://nodejs.org/
-
-### "Cannot find module"
-- Run: `npm install` again
-
-### "OpenAI API key error"
-- Check your key in `.env` - should start with `sk-proj-`
-- Verify it's correct at https://platform.openai.com/account/api-keys
-
-### Port 3000 already in use
-- Change `PORT=3001` in your `.env` file
+**You get a public URL in 5 minutes!**
 
 ---
 
-## Need Help?
+## FINAL: INVITE YOUR BUSINESS PARTNER
 
-Drop a message with:
-- What step you're on
-- What error you see
-- What you've tried
+1. Share the URL with your partner
+2. They text the WhatsApp number to chat
+3. You both see same dashboard
+4. Both get productivity insights
+5. Calendar shows both your schedules
 
-I'll help! 🚀
+---
+
+## YOUR ROADMAP
+
+✅ **Done:** Server is running  
+⏭️ **Next:** Build beautiful UI  
+⏭️ **Then:** Connect WhatsApp  
+⏭️ **Then:** Connect Google Calendar  
+⏭️ **Then:** Deploy to internet  
+⏭️ **Finally:** Invite your partner  
+
+---
+
+## QUICK ENDPOINT REFERENCE
+
+| What | How | URL |
+|------|-----|-----|
+| Chat with Weezy | POST | `/api/chat` |
+| Log work hours | POST | `/api/work/log` |
+| Get your work summary | GET | `/api/work/summary/:userId` |
+| Create task | POST | `/api/tasks` |
+| Get all tasks | GET | `/api/tasks/:userId` |
+| Mark task done | PUT | `/api/tasks/:taskId` |
+| Get productivity stats | GET | `/api/insights/:userId` |
+| WhatsApp webhook | POST | `/api/webhooks/whatsapp` |
+
+---
+
+## NEED HELP?
+
+If you get stuck:
+1. Check the error message
+2. Try: `npm install` again
+3. Restart the server: `npm start`
+
+Most common issues:
+- **"npm not found"** → Install Node.js from nodejs.org
+- **"Port 3000 in use"** → Change PORT in .env to 3001
+- **"API key error"** → Make sure .env has your real key (no spaces)
+
+---
+
+**You're now ready to build the sick UI and connect everything! 🚀**
